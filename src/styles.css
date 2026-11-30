@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  font-kerning: normal;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.portfolio-title {
+  letter-spacing: 0.05em;
+}
+
+/* Razor-sharp Dark Mode HD Panels & Buttons (zero blue blur haze) */
+.neon-border-dark {
+  box-shadow:
+    0 0 0 1px rgba(120, 246, 255, 0.35),
+    0 16px 36px rgba(0, 0, 0, 0.72);
+}
+
+.neon-btn-dark {
+  box-shadow:
+    0 0 0 1px rgba(120, 246, 255, 0.45),
+    0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.neon-btn-dark:hover {
+  box-shadow:
+    0 0 0 1px rgba(140, 250, 255, 0.9),
+    0 8px 22px rgba(0, 0, 0, 0.65);
+}
+
+/* Crisp vector icons — zero blur filters */
+svg.lucide {
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  shape-rendering: geometricPrecision;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+button:hover svg.lucide,
+a:hover svg.lucide,
+.group:hover svg.lucide {
+  transform: translateY(-1px) scale(1.06);
+}
+
+/* Crisp 3D Isometric Motion Icon Animations */
+.iso3d-svg {
+  overflow: visible;
+}
+
+@keyframes isoFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes isoDashFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes isoPulse {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes isoScan {
+  0%,
+  100% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(9px);
+  }
+}
+
+@keyframes isoBarBounce {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.55);
+  }
+}
+
+@keyframes isoSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.iso3d-float {
+  animation: isoFloat 3.4s ease-in-out infinite;
+}
+
+.iso3d-dash {
+  animation: isoDashFlow 2.6s linear infinite;
+}
+
+.iso3d-pulse {
+  animation: isoPulse 2.2s ease-in-out infinite;
+}
+
+.iso3d-scan {
+  animation: isoScan 2.4s ease-in-out infinite;
+}
+
+.iso3d-bar {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: isoBarBounce 1.8s ease-in-out infinite;
+}
+
+.iso3d-spin-slow {
+  animation: isoSpinSlow 8s linear infinite;
+}
+
+/* Isometric Circuit Blueprint Grid Overlays */
+.circuit-grid-dark {
+  background-color: rgba(9, 12, 18, 0.95);
+  background-image:
+    linear-gradient(rgba(120, 246, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 246, 255, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.circuit-grid-light {
+  background-color: rgba(235, 244, 250, 0.96);
+  background-image:
+    linear-gradient(rgba(2, 132, 199, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* Crisp custom scrollbars matching Dark & Light circuit surfaces */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 246, 255, 0.35) rgba(9, 12, 18, 0.55);
+}
+
+[data-light-mode="true"] * {
+  scrollbar-color: rgba(3, 105, 161, 0.45) rgba(226, 232, 240, 0.8);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(9, 12, 18, 0.45);
+}
+
+[data-light-mode="true"] ::-webkit-scrollbar-track {
+  background: rgba(226, 232, 240, 0.75);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 246, 255, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 246, 255, 0.7);
+}
+
+[data-light-mode="true"] ::-webkit-scrollbar-thumb {
+  background: rgba(3, 105, 161, 0.45);
+}
+
+[data-light-mode="true"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(3, 105, 161, 0.8);
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loadBar {
+  from {
+    width: 12%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.page-reveal {
+  animation: pageReveal 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
+
+[data-reduced-motion="true"] .page-reveal {
+  transform: none !important;
+}
+
+[data-reduced-motion="true"] .iso3d-float,
+[data-reduced-motion="true"] .iso3d-dash,
+[data-reduced-motion="true"] .iso3d-pulse,
+[data-reduced-motion="true"] .iso3d-scan,
+[data-reduced-motion="true"] .iso3d-bar,
+[data-reduced-motion="true"] .iso3d-spin-slow {
+  animation: none !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean print formatting for Resume page */
+@media print {
+  body,
+  #root {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  canvas,
+  header,
+  .hud-no-print {
+    display: none !important;
+  }
+
+  .resume-printable {
+    position: static !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+  }
+}
