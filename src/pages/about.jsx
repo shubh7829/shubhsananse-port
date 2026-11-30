@@ -6,9 +6,9 @@ export default function AboutPage({ lightMode }) {
   const accentText = lightMode ? "text-sky-700" : "text-[#78f6ff]";
 
   return (
-    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center justify-end px-5 sm:px-12 pt-20 pb-24">
+    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center justify-end px-4 sm:px-12 pt-16 sm:pt-20 pb-4 sm:pb-24">
       <div
-        className={`pointer-events-auto w-full lg:w-[54%] max-h-[76vh] overflow-y-auto border-2 p-6 sm:p-8 shadow-2xl space-y-5 ${
+        className={`pointer-events-auto w-full lg:w-[54%] max-h-[calc(100dvh-5.5rem)] sm:max-h-[76vh] overflow-y-auto border-2 p-5 sm:p-8 shadow-2xl space-y-5 ${
           lightMode
             ? "bg-white/95 border-slate-400 text-slate-900"
             : "neon-border-dark bg-[#0a1019]/95 border-[#78f6ff]/50 text-slate-100"

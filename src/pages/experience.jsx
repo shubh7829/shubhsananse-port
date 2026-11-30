@@ -7,8 +7,8 @@ export default function ExperiencePage({ lightMode }) {
   const accentText = lightMode ? "text-sky-700" : "text-[#78f6ff]";
 
   return (
-    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center px-5 sm:px-12 pt-20 pb-24">
-      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-h-[76vh] overflow-y-auto">
+    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center px-4 sm:px-12 pt-16 sm:pt-20 pb-4 sm:pb-24">
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start max-h-[calc(100dvh-5.5rem)] sm:max-h-[76vh] overflow-y-auto">
         <div
           className={`pointer-events-auto lg:col-span-4 border-2 p-6 shadow-2xl ${
             lightMode

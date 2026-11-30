@@ -54,8 +54,8 @@ export default function SkillsPage({ lightMode }) {
   const accentText = lightMode ? "text-sky-700" : "text-[#78f6ff]";
 
   return (
-    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center justify-end px-5 sm:px-12 pt-20 pb-24">
-      <div className="pointer-events-auto w-full lg:w-[52%] space-y-4 max-h-[76vh] overflow-y-auto pr-1">
+    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center justify-end px-4 sm:px-12 pt-16 sm:pt-20 pb-4 sm:pb-24">
+      <div className="pointer-events-auto w-full lg:w-[52%] space-y-4 max-h-[calc(100dvh-5.5rem)] sm:max-h-[76vh] overflow-y-auto pr-1">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {PROFILE.skillsGroups.map((grp) => (
             <div

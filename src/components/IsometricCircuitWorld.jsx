@@ -2459,14 +2459,21 @@ export default function IsometricCircuitWorld({
             targetLook.set(...stObj.camFocus.look);
           }
         } else {
-          const radius = Math.hypot(20.4, 20.4) * orbitOffset.zoom;
+          const portraitScale =
+            camera.aspect < 1
+              ? Math.min(2.15, 1.06 / Math.max(0.45, camera.aspect))
+              : 1;
+          const radius =
+            Math.hypot(20.4, 20.4) * orbitOffset.zoom * portraitScale;
           const baseAngle =
             Math.PI / 4 +
             orbitOffset.azimuth +
             (curReduced ? 0 : mouseParallax.x * 0.055);
           targetPos.set(
             Math.sin(baseAngle) * radius,
-            (18.6 + orbitOffset.polar * 10.5) * orbitOffset.zoom +
+            (18.6 + orbitOffset.polar * 10.5) *
+              orbitOffset.zoom *
+              portraitScale +
               (curReduced ? 0 : mouseParallax.y * 0.55),
             Math.cos(baseAngle) * radius,
           );
@@ -2576,5 +2583,10 @@ export default function IsometricCircuitWorld({
     );
   }
 
-  return <div ref={containerRef} className="absolute inset-0 w-full h-full" />;
+  return (
+    <div
+      ref={containerRef}
+      className="absolute inset-0 w-full h-full touch-none"
+    />
+  );
 }

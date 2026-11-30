@@ -10,9 +10,9 @@ export default function ResumePage({ lightMode }) {
     : "p-3.5 border border-white/15 bg-white/[0.03]";
 
   return (
-    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center px-5 sm:px-12 pt-20 pb-24">
+    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center px-4 sm:px-12 pt-16 sm:pt-20 pb-4 sm:pb-24">
       <div
-        className={`resume-printable pointer-events-auto w-full max-w-xl max-h-[76vh] overflow-y-auto border-2 p-6 shadow-2xl space-y-5 relative ${
+        className={`resume-printable pointer-events-auto w-full max-w-xl max-h-[calc(100dvh-5.5rem)] sm:max-h-[76vh] overflow-y-auto border-2 p-5 sm:p-6 shadow-2xl space-y-5 relative ${
           lightMode
             ? "bg-white/95 border-slate-400 text-slate-900"
             : "neon-border-dark bg-[#0a1019]/95 border-[#78f6ff]/55 text-slate-100"

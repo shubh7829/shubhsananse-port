@@ -28,7 +28,7 @@ export default function BackstagePage({ lightMode }) {
 
   return (
     <div
-      className={`page-reveal fixed inset-0 z-[6500] overflow-y-auto pt-24 pb-28 px-4 sm:px-10 ${
+      className={`page-reveal fixed inset-0 z-[6500] overflow-y-auto pt-20 sm:pt-24 pb-10 sm:pb-28 px-4 sm:px-10 ${
         lightMode
           ? "circuit-grid-light text-slate-900"
           : "circuit-grid-dark text-slate-100"

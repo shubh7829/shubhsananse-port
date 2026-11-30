@@ -315,7 +315,7 @@ export default function App() {
       data-reduced-motion={reducedMotion}
       data-light-mode={lightMode}
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-      className={`relative w-screen h-screen overflow-hidden select-none ${
+      className={`relative w-screen h-screen h-[100dvh] overflow-hidden select-none ${
         lightMode
           ? "bg-[#eaf0f6] text-slate-900"
           : "bg-[#090b10] text-slate-100"
@@ -387,7 +387,11 @@ export default function App() {
       />
 
       {/* Top-Left Brand Header */}
-      <header className="fixed top-5 left-5 sm:top-7 sm:left-9 z-[7500] pointer-events-none transition-colors">
+      <header
+        className={`fixed top-4 left-4 sm:top-7 sm:left-9 z-[7500] pointer-events-none transition-colors ${
+          activeStationId ? "hidden sm:block" : ""
+        }`}
+      >
         <h1
           style={{ fontFamily: "'Antonio', sans-serif" }}
           className="portfolio-title text-xl sm:text-2xl font-bold uppercase leading-none"
@@ -404,12 +408,12 @@ export default function App() {
         </p>
       </header>
 
-      {/* Top-Center Active Station Badge */}
+      {/* Top-Center Active Station Badge (Left-aligned on mobile for zero collision) */}
       {activeStationObj && (
-        <div className="hud-no-print fixed top-5 sm:top-7 left-1/2 -translate-x-1/2 z-[7500] pointer-events-none">
+        <div className="hud-no-print fixed top-4 left-4 sm:top-7 sm:left-1/2 sm:-translate-x-1/2 z-[7500] pointer-events-none">
           <div
             style={{ fontFamily: "'Antonio', sans-serif" }}
-            className={`px-6 py-2 border-2 text-lg sm:text-2xl font-bold uppercase tracking-[0.16em] shadow-lg ${
+            className={`px-4 py-1.5 sm:px-6 sm:py-2 border-2 text-base sm:text-2xl font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] shadow-lg ${
               lightMode
                 ? "bg-slate-900 text-white border-slate-900"
                 : "bg-white text-[#0d0e11] border-[#0d0e11]"
@@ -421,13 +425,13 @@ export default function App() {
       )}
 
       {/* Top-Right EXIT Button or Live FPS Counter */}
-      <div className="hud-no-print fixed top-5 right-5 sm:top-7 sm:right-9 z-[7500]">
+      <div className="hud-no-print fixed top-4 right-4 sm:top-7 sm:right-9 z-[7500]">
         {activeStationId ? (
           <button
             type="button"
             onClick={handleExitStation}
             style={{ fontFamily: "'Space Mono', monospace" }}
-            className={`px-5 py-2.5 border text-xs sm:text-sm font-bold uppercase tracking-[0.22em] transition-colors shadow-lg ${
+            className={`px-4 py-2 sm:px-5 sm:py-2.5 border text-xs sm:text-sm font-bold uppercase tracking-[0.2em] sm:tracking-[0.22em] transition-colors shadow-lg ${
               lightMode
                 ? "bg-slate-900 text-white border-slate-900 hover:bg-sky-700 hover:border-sky-700"
                 : "bg-[#0d1118]/95 text-white border-white/80 hover:bg-[#78f6ff] hover:text-[#0d0e11] hover:border-[#78f6ff]"
@@ -524,7 +528,7 @@ export default function App() {
       {/* Bottom-Left Controls + Blender .GLB Export */}
       <div
         style={{ fontFamily: "'Space Mono', monospace" }}
-        className={`hud-no-print fixed bottom-5 left-5 sm:bottom-7 sm:left-9 z-[7500] space-y-2 text-[11px] uppercase tracking-[0.16em] ${
+        className={`hud-no-print fixed bottom-4 left-4 sm:bottom-7 sm:left-9 z-[7500] space-y-1.5 sm:space-y-2 text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.16em] ${
           activeStationId ? "hidden sm:block" : ""
         }`}
       >
@@ -578,7 +582,7 @@ export default function App() {
           type="button"
           onClick={handleExportGlb}
           title="Export current 3D scene as .GLB for Blender"
-          className={`mt-1 inline-flex items-center gap-2 px-2.5 py-1.5 border text-[10px] font-bold tracking-[0.16em] transition-colors ${
+          className={`hidden sm:inline-flex mt-1 items-center gap-2 px-2.5 py-1.5 border text-[10px] font-bold tracking-[0.16em] transition-colors ${
             lightMode
               ? "bg-white/90 border-slate-400 text-slate-900 hover:border-sky-700 hover:text-sky-700"
               : "neon-btn-dark bg-[#08131d]/95 border-[#78f6ff]/70 text-[#b8fdff] hover:bg-[#8cfaff] hover:text-[#090b10]"
@@ -632,7 +636,7 @@ export default function App() {
 
       {/* Bottom-Right Contact CTA */}
       <div
-        className={`hud-no-print fixed bottom-5 right-5 sm:bottom-7 sm:right-9 z-[7500] items-stretch gap-2 ${
+        className={`hud-no-print fixed bottom-4 right-4 sm:bottom-7 sm:right-9 z-[7500] items-stretch gap-1.5 sm:gap-2 ${
           activeStationId ? "hidden sm:flex" : "flex"
         }`}
       >
@@ -640,7 +644,7 @@ export default function App() {
           type="button"
           onClick={() => handleSelectStation("contact")}
           style={{ fontFamily: "'Space Mono', monospace" }}
-          className={`px-5 py-3 border text-[11px] font-bold uppercase tracking-[0.18em] transition-all flex items-center gap-2 ${
+          className={`px-3 py-2 sm:px-5 sm:py-3 border text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] transition-all flex items-center gap-2 ${
             lightMode
               ? "bg-white/95 border-slate-500 hover:border-sky-700 hover:text-sky-700 text-slate-900"
               : "bg-[#0d1118]/95 border-white/55 hover:border-[#78f6ff] hover:text-[#78f6ff] text-slate-100"
@@ -652,7 +656,7 @@ export default function App() {
           type="button"
           onClick={() => handleSelectStation("contact")}
           aria-label="Open Contact Station"
-          className={`w-12 border transition-colors flex items-center justify-center ${
+          className={`w-10 sm:w-12 border transition-colors flex items-center justify-center ${
             lightMode
               ? "bg-slate-900 text-white border-slate-900 hover:bg-sky-700 hover:border-sky-700"
               : "bg-white text-[#0d0e11] border-white hover:bg-[#78f6ff] hover:border-[#78f6ff]"

@@ -61,9 +61,9 @@ export default function CredentialsPage({
   }, [activeCredentialIndex, onSelectCredentialIndex]);
 
   return (
-    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center px-5 sm:px-10 pt-20 pb-24">
+    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center px-4 sm:px-10 pt-16 sm:pt-20 pb-4 sm:pb-24">
       <div
-        className={`pointer-events-auto w-full max-w-[400px] max-h-[76vh] overflow-y-auto border-2 p-5 sm:p-6 shadow-2xl space-y-4 ${
+        className={`pointer-events-auto w-full max-w-[400px] max-h-[calc(100dvh-5.5rem)] sm:max-h-[76vh] overflow-y-auto border-2 p-5 sm:p-6 shadow-2xl space-y-4 ${
           lightMode
             ? "bg-white/95 border-slate-400 text-slate-900"
             : "neon-border-dark bg-[#0a1019]/95 border-[#78f6ff]/55 text-slate-100"

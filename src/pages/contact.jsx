@@ -243,9 +243,9 @@ export default function ContactPage({ lightMode, onContactTransmit }) {
     : "bg-[#090c12]/90 border-white/20 text-slate-100 placeholder:text-slate-500 focus:border-[#78f6ff]";
 
   return (
-    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center px-5 sm:px-12 pt-20 pb-24">
+    <div className="page-reveal fixed inset-0 z-[6500] pointer-events-none flex items-center px-4 sm:px-12 pt-16 sm:pt-20 pb-4 sm:pb-24">
       <div
-        className={`pointer-events-auto w-full max-w-lg max-h-[76vh] overflow-y-auto border-2 p-6 sm:p-7 shadow-2xl ${
+        className={`pointer-events-auto w-full max-w-lg max-h-[calc(100dvh-5.5rem)] sm:max-h-[76vh] overflow-y-auto border-2 p-5 sm:p-7 shadow-2xl ${
           lightMode
             ? "bg-white/95 border-slate-400 text-slate-900"
             : "neon-border-dark bg-[#0a1019]/95 border-[#78f6ff]/55 text-slate-100"
